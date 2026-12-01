@@ -1,6 +1,6 @@
 export const SITE = {
   "site": {
-    "url": "https://gianmarcocavallo.com/"
+    "url": ""
   },
   "author": {
     "firstName": "Emmanouil",
