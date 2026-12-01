@@ -18,8 +18,10 @@ const songs = parse(csv, {
 const genres = [...new Set(songs.map((s: any) => s.genre))].sort();
 ---
 
-<section class="playlist">
-  <div id="yt-player"></div>
+<section class="playlist" id="playlist" transition:persist>
+  <div class="player-wrap" id="player-wrap" transition:persist>
+    <div id="yt-player"></div>
+  </div>
   <div class="bar">
     <button id="previous" type="button">Previous song</button>
     <span id="now">Loading…</span>
@@ -27,7 +29,14 @@ const genres = [...new Set(songs.map((s: any) => s.genre))].sort();
       <option value="all">All genres</option>
       {genres.map((g) => <option value={g}>{g}</option>)}
     </select>
+    <button id="playpause" type="button" aria-label="Pause">
+      <span class="icon-pause">❚❚</span>
+      <span class="icon-play" hidden>▶</span>
+    </button>
     <button id="next" type="button">Next song</button>
+    <button id="toggle" type="button" aria-expanded="true" aria-controls="yt-player">
+      Hide
+    </button>
   </div>
 </section>
 
@@ -65,6 +74,26 @@ function playCurrent() {
   player.loadVideoById(song.id);
 }
 
+const playPauseEl = document.getElementById("playpause") as HTMLButtonElement;
+
+function syncPlayPause(isPlaying: boolean) {
+  playPauseEl.querySelector(".icon-pause")!.toggleAttribute("hidden", !isPlaying);
+  playPauseEl.querySelector(".icon-play")!.toggleAttribute("hidden", isPlaying);
+  playPauseEl.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
+}
+
+playPauseEl.addEventListener("click", () => {
+  if (!player) return;
+  const state = player.getPlayerState();
+  // 1 === YT.PlayerState.PLAYING
+  if (state === 1) {
+    player.pauseVideo();
+  } else {
+    player.playVideo();
+  }
+});
+
+
 function previous() {
   if (!player || !queue.length) return;
   if (index > 0)  index = index - 1;
@@ -98,9 +127,14 @@ genreEl.addEventListener("change", () => {
         if (queue.length) {
           nowEl.textContent = `1 / ${queue.length} — ${queue[0].title} · ${queue[0].artist}`;
           player.playVideo();
+          syncPlayPause(true);
         }
       },
-      onStateChange: (e: any) => { if (e.data === 0) next(); },
+      onStateChange: (e: any) => {
+        if (e.data === 0) next();          // ENDED
+        syncPlayPause(e.data === 1);       // PLAYING
+      },
+
       onError: () => next(),
     },
   });
@@ -113,4 +147,47 @@ const tag = document.createElement("script");
 tag.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(tag);
 
+// Handle player hiding.
+const playlistEl = document.getElementById("player-wrap")!;
+const toggleEl = document.getElementById("toggle") as HTMLButtonElement;
+
+toggleEl.addEventListener("click", () => {
+  const collapsed = playlistEl.classList.toggle("collapsed");
+  toggleEl.textContent = collapsed ? "Show" : "Hide";
+  toggleEl.setAttribute("aria-expanded", String(!collapsed));
+});
 </script>
+
+<style>
+.playlist {
+  position: fixed;
+  bottom: 10;
+  left: 10;
+  z-index: 50;
+  color: #eee;
+}
+
+.player-wrap {
+  transition: height 0.25s ease, opacity 0.2s ease;
+}
+
+.player-wrap.collapsed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: #111;
+  height: 3rem;
+  box-sizing: border-box;
+}
+
+#now { flex: 1; font-size: 0.9rem; color: #aaa; }
+
+/* Keep page content from hiding behind the bar */
+body { padding-bottom: 3rem; }
+</style>
