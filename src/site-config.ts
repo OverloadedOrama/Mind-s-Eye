@@ -27,7 +27,7 @@ export const SITE = {
     "countryCode": "GR",
     "timezone": "Europe/Athens"
   },
-  "links": {
+  links: {
     "Itch.io": "https://overloadedorama.itch.io/",
     "GitHub": "https://github.com/OverloadedOrama",
     "Mastodon": "https://mastodon.social/@Overloaded",
@@ -45,10 +45,11 @@ export const SITE = {
       title: "Skills",
       id: "my-skills",
       items: [
-        {name: "Programming"},
+        {name: "Software development"},
         {name: "Game design"},
         {name: "Project management"},
         {name: "Community management"},
+        {name: "Web development"},
       ],
     },
     {

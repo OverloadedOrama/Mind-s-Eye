@@ -104,6 +104,35 @@ p {
     
 }
 
+.split {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.split-img {
+  flex: 0 0 40%;        /* fixed 40% width, won't grow or shrink */
+  max-width: 320px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.split-text {
+  flex: 1;              /* takes the rest */
+  min-width: 0;         /* lets long words wrap instead of overflowing */
+}
+
+@media (max-width: 640px) {
+  .split {
+    flex-direction: column;
+  }
+  .split-img {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+}
+
 #interests-list {
   list-style: none;
   padding: 0;
