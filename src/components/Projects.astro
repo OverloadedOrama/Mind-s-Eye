@@ -1,11 +1,37 @@
+---
+import {SITE} from "../site-config";
+---
+
 <div id="container">
 	<section id="hero">
 		<h1>
 			My Projects
 		</h1>
-		<ul id ="interests-list">
-			<li id="interests-item"><a href="https://pixelorama.org/">Pixelorama</a>, a powerful free & open source pixel art editor.</li>
-			<li id="interests-item">Dunestake</li>
-		</ul>
+
+		<section id="projects">
+			<ul id ="interests-list">
+			{SITE.projects.map((item) => (
+				<li id="interests-item">
+				{item.url ? <a href={item.url}>{item.name}</a> : item.name}
+				{item.note && <span class="note"> <br> {item.note}</span>}
+				</li>
+			))}
+			</ul>
+		</section>
+
+	{SITE.skills.map((section) => (
+		<section id={section.id}>
+			<h1>{section.title}</h1>
+			<ul id ="interests-list">
+			{section.items.map((item) => (
+				<li id="interests-item">
+				{item.name}
+				{item.note && <span class="note"> <br> {item.note}</span>}
+				</li>
+			))}
+			</ul>
+		</section>
+		))}
+
 	</section>
 </div>

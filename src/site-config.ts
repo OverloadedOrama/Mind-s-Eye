@@ -1,6 +1,7 @@
 interface Entry {
   name: string;
   note?: string;
+  url?: string;
 }
 
 interface Section {
@@ -27,17 +28,58 @@ export const SITE = {
     "timezone": "Europe/Athens"
   },
   "links": {
-    "github": "https://github.com/OverloadedOrama",
-    "linkedin": "https://www.linkedin.com/in/overloadedorama/",
-    "discord": "https://discord.com/users/129676715961090048",
-    "email": "manoschool@yahoo.gr"
+    "Itch.io": "https://overloadedorama.itch.io/",
+    "GitHub": "https://github.com/OverloadedOrama",
+    "Mastodon": "https://mastodon.social/@Overloaded",
+    "BlueSky": "https://bsky.app/profile/overloadedorama.bsky.social",
+    "LinkedIn": "https://www.linkedin.com/in/overloadedorama/",
+    "Steam": "https://steamcommunity.com/id/OverloadedOrama/",
+    "Discord": "https://discord.com/users/129676715961090048",
   },
+  projects: [
+    {name: "Pixelorama", "note": "A powerful free & open source pixel art editor", "url": "https://pixelorama.org/"},
+    {name: "Dunestake", "note": "A high-risk & high-reward auto battler, with an emphasis on combat bets and strategy.", "url": "https://store.steampowered.com/app/3010900/Dunestake/"},
+  ],
+  skills: [
+    {
+      title: "Skills",
+      id: "my-skills",
+      items: [
+        {name: "Programming"},
+        {name: "Game design"},
+        {name: "Project management"},
+        {name: "Community management"},
+      ],
+    },
+    {
+      title: "Programming languages",
+      id: "programming-languages",
+      items: [
+        {name: "GDScript"},
+        {name: "C++"},
+        {name: "C#"},
+        {name: "Python"},
+      ],
+    },
+    {
+      title: "Tools",
+      id: "tools",
+      items: [
+        {name: "Godot"},
+        {name: "Pixelorama"},
+        {name: "Git"},
+        {name: "Linux"},
+        {name: "Unity"},
+      ],
+    },
+  ],
   interests: [
     {
       title: "Hobbies & interests",
-      id: "interests",
+      id: "hobbies",
       items: [
-        { name: "Programming & game development" },
+        { name: "Coding" },
+        { name: "Game development" },
         { name: "Open source software" },
         { name: "Gaming" },
         { name: "Dungeons and Dragons and TTRPGs in general" },
