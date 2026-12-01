@@ -1274,6 +1274,9 @@ const GlobeComponent = ({ isStatic, enableHover, scale }: Props) => {
 
   return (
     <div class="flex flex-col text-white justify-center items-center w-full h-full">
+      <p class="text-sm text-darkslate-300 mt-4 text-center">
+        Countries I've visited:
+      </p>
       <div
         class="w-full h-full flex justify-center items-center"
         ref={mapContainer}
@@ -1283,6 +1286,9 @@ const GlobeComponent = ({ isStatic, enableHover, scale }: Props) => {
           Drag to rotate · scroll or pinch to zoom
         </p>
       )}
+      <p class="text-sm text-darkslate-300 mt-4 text-center">
+        Credits to <a href="https://demo.gianmarcocavallo.com/">Gianmarco Cavallo</a> for the map.
+      </p>
     </div>
   );
 };

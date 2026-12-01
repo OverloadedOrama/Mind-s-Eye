@@ -1,6 +1,7 @@
 ---
 import Globe from '../components/Globe';
 import Playlist from '../components/Playlist.astro';
+import Quotes from '../components/Quotes.astro';
 import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
@@ -10,8 +11,7 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout>
 	<Welcome />
+	<Quotes />
 	<Globe client:load enableHover={true} />
 	<Playlist />
-
-	 Hello
 </Layout>

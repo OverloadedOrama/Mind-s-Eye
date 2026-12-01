@@ -1,0 +1,39 @@
+---
+import fs from "node:fs/promises";
+import path from "node:path";
+
+const raw = await fs.readFile(
+  path.join(process.cwd(), "src/data/quotes.txt"),
+  "utf-8"
+);
+
+const quotes = raw
+  .split(/\r?\n/)
+  .map((line) => line.trim())
+  .filter(Boolean);
+---
+
+Random quote:
+<blockquote id="quote">…</blockquote>
+
+<script type="application/json" class="quotes-data" set:html={JSON.stringify(quotes)}></script>
+
+<script>
+    const dataEl = document.querySelector<HTMLScriptElement>(".quotes-data");
+    const quotes: string[] = dataEl ? JSON.parse(dataEl.textContent!) : [];
+    const el = document.getElementById("quote");
+
+    if (el && quotes.length) {
+        el.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+    }
+
+    const last = sessionStorage.getItem("lastQuote");
+    let pool = quotes;
+    if (quotes.length > 1 && last !== null) {
+        pool = quotes.filter((q) => q !== last);
+    }
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    el.textContent = picked;
+    sessionStorage.setItem("lastQuote", picked);
+
+</script>
