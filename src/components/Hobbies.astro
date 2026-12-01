@@ -1,72 +1,22 @@
+---
+import {SITE} from "../site-config";
+---
+
 <div id="container">
 	<section id="hero">
-		<h1>Hobbies & interests</h1>
-		<ul id ="interests-list">
-			<li id="interests-item">Programming & game development</li>
-			<li id="interests-item">Open source software</li>
-			<li id="interests-item">Gaming</li>
-			<li id="interests-item">Dungeons and Dragons and TTRPGs in general</li>
-			<li id="interests-item">Politics (anarchism, solarpunk & anti-capitalism)</li>
-			<li id="interests-item">Language learning (currently Russian & German)</li>
-			<li id="interests-item">Theatre workshops</li>
-			<li id="interests-item">Reading books & watching videos on science, history, philosophy, psychology, politics</li>
-			<li id="interests-item">Slowly teaching myself how to play the guitar</li>
-			<li id="interests-item">...Very slowly trying to get into music composition</li>
-		</ul>
-
-		<h1>Favorite games</h1>
-		<ul id ="interests-list">
-			<li id="interests-item">Kingdom Hearts</li>
-			<li id="interests-item">Dark Souls</li>
-			<li id="interests-item">Sekiro</li>
-			<li id="interests-item">Outer Wilds</li>
-			<li id="interests-item">Disco Elysium</li>
-			<li id="interests-item">Undertale</li>
-			<li id="interests-item">Deltarune (unfinished)</li>
-			<li id="interests-item">Omori</li>
-			<li id="interests-item">To The Moon</li>
-			<li id="interests-item">Nine Sols</li>
-			<li id="interests-item">Elden Ring (unfinished)</li>
-			<li id="interests-item">Clair Obscur: Expedition 33 (unfinished)</li>
-			<li id="interests-item">Age of Empires II</li>
-			<li id="interests-item">Civilization V</li>
-			<li id="interests-item">Detroit: Become Human</li>
-			<li id="interests-item">Horizon Zero Dawn (haven't played the DLC)</li>
-			<li id="interests-item">Where Winds Meet</li>
-			<li id="interests-item">Elite Dangerous</li>
-			<li id="interests-item">Divinity: Original Sin</li>
-			<li id="interests-item">Half-Life</li>
-			<li id="interests-item">Portal</li>
-			<li id="interests-item">The Witcher 3</li>
-			<li id="interests-item">The Elder Scrolls V: Skyrim</li>
-		</ul>
-
-		<h1>Favorite bands & singers</h1>
-		<ul id ="interests-list">
-			<li id="interests-item">Evanescence</li>
-			<li id="interests-item">Bring Me The Horizon</li>
-			<li id="interests-item">Twenty One Pilots</li>
-			<li id="interests-item">Utada Hikaru</li>
-			<li id="interests-item">Linkin Park</li>
-			<li id="interests-item">AURORA</li>
-			<li id="interests-item">IC3PEAK</li>
-			<li id="interests-item">Sleep Token</li>
-			<li id="interests-item">билборды</li>
-		</ul>
-
-		<h1>Favorite series</h1>
-		<ul id ="interests-list">
-			<li id="interests-item">Star Wars: Andor</li>
-			<li id="interests-item">Avatar: The Last Airbender</li>
-		</ul>
-
-		<h1>Favorite movies</h1>
-		<ul id ="interests-list">
-			<li id="interests-item">V for Vendetta</li>
-			<li id="interests-item">The Hunchback of Notre Dame</li>
-			<li id="interests-item">Finding Nemo (childhood comfort movie)</li>
-		</ul>
-
+		{SITE.interests.map((section) => (
+		<section id={section.id}>
+			<h1>{section.title}</h1>
+			<ul id ="interests-list">
+			{section.items.map((item) => (
+				<li id="interests-item">
+				{item.name}
+				{item.note && <span class="note"> <br> {item.note}</span>}
+				</li>
+			))}
+			</ul>
+		</section>
+		))}
 		<h1>Setup:</h1>
 		<p>Desktop:</p>
 		<ul>
