@@ -1,3 +1,4 @@
+// From https://github.com/Ladvace/astro-bento-portfolio/blob/master/src/components/Globe.tsx
 import { onCleanup, onMount } from "solid-js";
 import { geoDistance } from "d3-geo";
 import { drag } from "d3-drag";
