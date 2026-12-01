@@ -1,0 +1,116 @@
+---
+import fs from "node:fs/promises";
+import path from "node:path";
+import { parse } from "csv-parse/sync";
+
+const csv = await fs.readFile(
+  path.join(process.cwd(), "src/data/songs.csv"),
+  "utf-8"
+);
+
+const songs = parse(csv, {
+  columns: true,
+  skip_empty_lines: true,
+  trim: true,
+  bom: true,
+});
+
+const genres = [...new Set(songs.map((s: any) => s.genre))].sort();
+---
+
+<section class="playlist">
+  <div id="yt-player"></div>
+  <div class="bar">
+    <button id="previous" type="button">Previous song</button>
+    <span id="now">Loading…</span>
+    <select id="genre">
+      <option value="all">All genres</option>
+      {genres.map((g) => <option value={g}>{g}</option>)}
+    </select>
+    <button id="next" type="button">Next song</button>
+  </div>
+</section>
+
+<script type="application/json" class="playlist-data" set:html={JSON.stringify(songs)}></script>
+
+<script>
+const dataEl = document.querySelector<HTMLScriptElement>(".playlist-data");
+const allSongs = dataEl ? JSON.parse(dataEl.textContent!) : [];
+const genreEl = document.getElementById("genre") as HTMLSelectElement;
+const nowEl = document.getElementById("now")!;
+let queue: any[] = [];
+let index = 0;
+let player: any;
+
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQueue() {
+  const picked = genreEl.value;
+  const pool =
+    picked === "all" ? allSongs : allSongs.filter((s: any) => s.genre === picked);
+  queue = shuffle(pool);
+  index = 0;
+}
+
+function playCurrent() {
+  const song = queue[index];
+  nowEl.textContent = `${index + 1} / ${queue.length} — ${song.title} · ${song.artist}`;
+  player.loadVideoById(song.id);
+}
+
+function previous() {
+  if (!player || !queue.length) return;
+  if (index > 0)  index = index - 1;
+  else index = queue.length - 1;
+  playCurrent();
+}
+
+function next() {
+  if (!player || !queue.length) return;
+  index = (index + 1) % queue.length;
+  playCurrent();
+}
+
+genreEl.addEventListener("change", () => {
+  buildQueue();
+  if (!queue.length) {
+    nowEl.textContent = "No songs in that genre";
+    player?.stopVideo();
+    return;
+  }
+  if (player) playCurrent();
+});
+
+(window as any).onYouTubeIframeAPIReady = () => {
+  buildQueue();
+  player = new (window as any).YT.Player("yt-player", {
+    videoId: queue[0]?.id,
+    playerVars: { autoplay: 1, playsinline: 1 },
+    events: {
+      onReady: () => {
+        if (queue.length) {
+          nowEl.textContent = `1 / ${queue.length} — ${queue[0].title} · ${queue[0].artist}`;
+          player.playVideo();
+        }
+      },
+      onStateChange: (e: any) => { if (e.data === 0) next(); },
+      onError: () => next(),
+    },
+  });
+};
+
+document.getElementById("previous")!.addEventListener("click", previous);
+document.getElementById("next")!.addEventListener("click", next);
+
+const tag = document.createElement("script");
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+
+</script>
