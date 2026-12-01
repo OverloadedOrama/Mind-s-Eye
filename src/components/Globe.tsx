@@ -1274,9 +1274,9 @@ const GlobeComponent = ({ isStatic, enableHover, scale }: Props) => {
 
   return (
     <div class="flex flex-col text-white justify-center items-center w-full h-full">
-      <p class="text-sm text-darkslate-300 mt-4 text-center">
+      <h1>
         Countries I've visited:
-      </p>
+      </h1>
       <div
         class="w-full h-full flex justify-center items-center"
         ref={mapContainer}

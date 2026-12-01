@@ -18,24 +18,24 @@ const songs = parse(csv, {
 const genres = [...new Set(songs.map((s: any) => s.genre))].sort();
 ---
 
-<section class="playlist" id="playlist" transition:persist>
-  <div class="player-wrap" id="player-wrap" transition:persist>
+<section class="playlist" id="playlist">
+  <div class="player-wrap collapsed" id="player-wrap" transition:persist>
     <div id="yt-player"></div>
   </div>
   <div class="bar">
-    <button id="previous" type="button">Previous song</button>
-    <span id="now">Loading…</span>
     <select id="genre">
       <option value="all">All genres</option>
       {genres.map((g) => <option value={g}>{g}</option>)}
     </select>
+    <button id="previous" type="button">Previous</button>
+    <span id="now">Loading…</span>
     <button id="playpause" type="button" aria-label="Pause">
       <span class="icon-pause">❚❚</span>
       <span class="icon-play" hidden>▶</span>
     </button>
-    <button id="next" type="button">Next song</button>
+    <button id="next" type="button">Next</button>
     <button id="toggle" type="button" aria-expanded="true" aria-controls="yt-player">
-      Hide
+      Show
     </button>
   </div>
 </section>
@@ -151,11 +151,13 @@ document.head.appendChild(tag);
 const playlistEl = document.getElementById("player-wrap")!;
 const toggleEl = document.getElementById("toggle") as HTMLButtonElement;
 
-toggleEl.addEventListener("click", () => {
+toggleEl.addEventListener("click", hideShow);
+
+function hideShow() {
   const collapsed = playlistEl.classList.toggle("collapsed");
   toggleEl.textContent = collapsed ? "Show" : "Hide";
   toggleEl.setAttribute("aria-expanded", String(!collapsed));
-});
+}
 </script>
 
 <style>
