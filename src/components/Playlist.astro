@@ -126,7 +126,6 @@ genreEl.addEventListener("change", () => {
       onReady: () => {
         if (queue.length) {
           nowEl.textContent = `1 / ${queue.length} — ${queue[0].title} · ${queue[0].artist}`;
-          player.playVideo();
           syncPlayPause(true);
         }
       },

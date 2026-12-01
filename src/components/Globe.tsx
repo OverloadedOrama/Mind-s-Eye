@@ -207,7 +207,7 @@ function readCssColor(value: string, fallback: Rgb): Rgb {
 // Theme classes live on <body>, so the primary color is read from there.
 const readPrimaryColor = (): Rgb =>
   readCssColor(
-    getComputedStyle(document.body).getPropertyValue("--primary-500").trim(),
+    getComputedStyle(document.body).getPropertyValue("--accent-color").trim(),
     parseHex(COLORS.landHover),
   );
 

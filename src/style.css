@@ -1,13 +1,8 @@
 :root {
-  --primary-100: #e8f5e9;
-  --primary-200: #c8e6c9;
-  --primary-300: #a5d6a7;
-  --primary-400: #81c784;
-  --primary-500: #66bb6a;
-  --primary-600: #4caf50;
-  --primary-700: #43a047;
-  --primary-800: #388e3c;
-  --primary-900: #2e7d32;
+    background: #070c1d;
+    color:#e3f5f1;
+    --secondary-color: #285454;
+    --accent-color: #5da75d;
 }
 
 #background {
@@ -43,6 +38,10 @@ h1 {
     margin-top: 0.25em;
 }
 
+a {
+    color: var(--accent-color);
+}
+
 #links {
     display: flex;
     gap: 16px;
@@ -52,7 +51,6 @@ h1 {
     display: flex;
     align-items: center;
     padding: 10px 12px;
-    color: #111827;
     text-decoration: none;
     transition: color 0.2s;
 }
@@ -95,12 +93,10 @@ pre {
 h2 {
     margin: 0 0 1em;
     font-weight: normal;
-    color: #111827;
     font-size: 20px;
 }
 
 p {
-    color: #4b5563;
     font-size: 16px;
     line-height: 24px;
     letter-spacing: -0.006em;
@@ -113,12 +109,17 @@ p {
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 0.75rem;
+}
+@media (min-width: 900px) {
+    #interests-list {
+        grid-template-columns: repeat(5, 1fr);
+    }
 }
 
 #interests-item {
-  background: #cbcbcb;
+  background: var(--secondary-color);
   border: 1px solid #333;
   border-radius: 6px;
   padding: 0.75rem 1rem;
