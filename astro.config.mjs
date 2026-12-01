@@ -5,5 +5,7 @@ import solidJs from '@astrojs/solid-js';
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://overloadedorama.github.io",
+  base: "/Mind-s-Eye",   // your repository name
   integrations: [solidJs()]
 });
