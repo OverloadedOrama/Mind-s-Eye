@@ -1,8 +1,8 @@
 id,title,artist,genre
-B1nDzB1P8GM,Simple And Clean,Hikaru Utada,Soundtrack
-S6xlBknrXHY,Sanctuary,Hikaru Utada,Soundtrack
-XtK50cbCAdk,Face My Fears,Hikaru Utada,Soundtrack
-vZGgZotzvXs,Don't Think Twice,Hikaru Utada,Soundtrack
+B1nDzB1P8GM,Simple And Clean,Hikaru Utada,Pop
+S6xlBknrXHY,Sanctuary,Hikaru Utada,Pop
+XtK50cbCAdk,Face My Fears,Hikaru Utada,EDM
+vZGgZotzvXs,Don't Think Twice,Hikaru Utada,Pop
 fKsETSl_cyU,Home,Charlie Puth ft Hikaru Utada,Pop
 Yhwal9i1uyw,Bring Me To Life,Evanescence,Alternative Metal
 2qhLxfZJlbs,Going Under,Evanescence,Alternative Metal
@@ -57,7 +57,7 @@ tKG20BZxeME,читай между строк,билборды,Post-Punk
 WduOdi5YQzI,случайно,билборды,Post-Punk
 E6UUknLYXGs,полчаса,билборды,Post-Punk
 ZjS56xR1-os,Mia Fora,Δημήτρης Κοργιαλάς,Pop
-ryz-fSQhSgU,Mia Fora,KISS ME CLEOPATRA,Pop
+ryz-fSQhSgU,Mia Fora,KISS ME CLEOPATRA,Metalcore
 qOw9kl0YUFY,Να την προσέχεις,Sanjuro & Onirama,Pop
 ucI3IpuM-NQ,Supergirl,Reamonn,Pop Rock
 jtoncUzV6nA,Tonight,Reamonn,Pop Rock
@@ -101,14 +101,14 @@ jvU4xWsN7-A,Labour,Paris Paloma,Indie Folk
 nLgM1QJ3S_I,Walpurgisnacht,FAUN,Pagan Folk
 zOvsyamoEDg,Federkleid,FAUN,Pagan Folk
 AvJCqBqQVSM,Never Let You Go,Дима Билан,Pop
-b7PcAu24rgQ,Ανισόπεδη Ντίσκο,Unknown,Pop
+b7PcAu24rgQ,Ανισόπεδη Ντίσκο,Pan Pan,Pop
 O72cDDvB140,Веснянка,Go_A,Folk
 IjM5YOagtuE,Dumala,Go_A,Folk
 l2gJocXFDSE,SHUM,Go_A,Folk
 oepJbSvROXo,Solovey,Go_A,Folk
 CNJMLdwGWEQ,Vorozhyla,Go_A,Folk
 5gOia6qznyQ,Kalyna,Go_A,Folk
-cOouM9dz0F4,Doktorspiele,Unknown,Rock
+cOouM9dz0F4,Doktorspiele,Alex C. & Yass,Electronic
 DXuVPgWl0ho,Angel Of Darkness,Alex C. & Yass,Electronic
 uc4Qw1zts6A,Angel With A Shotgun,The Cab,Pop Punk
 Q7Em4fUOrZo,Your Guardian Angel,The Red Jumpsuit Apparatus,Post-Hardcore
@@ -143,7 +143,7 @@ Da5qQD_RpEQ,Vor í Vaglaskógi,KALEO,Blues Rock
 0-7IHOXkiV8,Way Down We Go,KALEO,Blues Rock
 xAdDHY2_6Os,Break My Baby,KALEO,Blues Rock
 6Vs6tExC-Go,Skinny,KALEO,Blues Rock
-3zYCYpbVzHk,Fairytale,Unknown,Pop
+3zYCYpbVzHk,Fairytale,Alexander Rybak,Pop
 uzR5jM9UeJA,Left Outside Alone,Anastacia,Pop Rock
 6Ejga4kJUts,Zombie,The Cranberries,Alternative Rock
 9XaS93WMRQQ,Zombie,Bad Wolves,Post-Grunge
@@ -155,7 +155,7 @@ uU5vVT_Cp7c,Alkaline,Sleep Token,Alternative Metal
 2SUwOgmvzK4,The Less I Know The Better,Tame Impala,Psychedelic Pop
 MX7FSAnRPug,Loser,Tame Impala,Psychedelic Pop
 cuMuMnCRfqk,Dracula,Tame Impala,Psychedelic Pop
-q44e2GFDVkQ,Dance with Somebody,Unknown,Pop
+q44e2GFDVkQ,Dance with Somebody,Mando Diao,Pop
 ylFHA2hQPn0,LOVE YOU LESS,Joji,Alternative R&B
 AeO81mfRook,PIXELATED KISSES,Joji,Alternative R&B
 O5Kw41JAfG4,Still Loving You,Scorpions,Hard Rock
@@ -199,13 +199,13 @@ mCHUw7ACS8o,Dirty Paws,Of Monsters and Men,Indie Folk
 4fxPQUKfim4,TOOTIMETOOTIMETOOTIME,The 1975,Synthpop
 wjHgiSx0RNQ,Robbers,The 1975,Indie Rock
 sWEqBjDy8jM,It's Not Living (If It's Not With You),The 1975,Indie Pop
-LpNVf8sczqU,Lumiere,Unknown,Soundtrack
+LpNVf8sczqU,Lumiere,Lorien Testard,Soundtrack
 w8AYmSdaQZI,Some Say,Nea,Pop
 7gwO8-oqwFw,In the Shadows,The Rasmus,Alternative Rock
 Sk-U8ruIQyA,Blood // Water,grandson,Alternative Rock
 xKH3Hj4lqLs,BRAINROT,grandson,Alternative Rock
-cLBAFJWbd30,The Time Has Come,Unknown,Soundtrack
-mR25rOfI6Xo,Shall Never Surrender (End Roll),Unknown,Soundtrack
+cLBAFJWbd30,The Time Has Come,Tetsuya Shibata,Soundtrack
+mR25rOfI6Xo,Shall Never Surrender (End Roll),Tetsuya Shibata,Soundtrack
 pvy9km7g6fw,Bury the Light,Casey Edwards,Soundtrack
 sVx1mJDeUjY,After Dark,Mr. Kitty,Synthpop
 TW9uj83Vq-0,Walk,Kwabs,Pop
@@ -252,9 +252,9 @@ D1Cx8Zr3tfg,Let It Out,MIHO FUKUHARA 福原みほ,Anime
 xN0FFK8JSYE,All Around Me,Flyleaf,Post-Grunge
 SbjKOI8VTY0,Comatose,Skillet,Alternative Metal
 h6863vjJ9Ds,Monster,Skillet,Alternative Metal
-UlwfDIf8e3Q,Bumble Bee,Unknown,Electronic
+UlwfDIf8e3Q,Bumble Bee,Bambee,Electronic
 YnopHCL1Jk8,Dragostea Din Tei,O-Zone,Eurodance
-cPJUBQd-PNM,Revenge - A Minecraft Parody of Usher's DJ Got Us Fallin' In Love,Unknown,Parody
+cPJUBQd-PNM,Revenge - A Minecraft Parody of Usher's DJ Got Us Fallin' In Love,CaptainSparklez,Parody
 '-tn2S3kJlyU,idontwannabeyouanymore,Billie Eilish,Pop
 Lgs9QUtWc3M,Better Off Alone,Alice Deejay,Eurodance
 PDJLvF1dUek,Caramelldansen,Caramella Girls,Eurodance
@@ -287,8 +287,8 @@ taBzlW5uxsQ,ΓΚΟΘΑΣ ΛΟΧΑΓΟΣ,"MC Χταπόδη, MC Ομοφυλόφ�
 FsRift9CRgk,YOU'RE NEXT,Moon Walker,Alternative
 x5VIdUM80_4,Monster High Fright Song,Lollia and sleepingforestmusic,Pop
 yup8gIXxWDU,HelloWorld.java,NANOWAR OF STEEL,Power Metal
-SYRlTISvjww,Uptime Funk,Unknown,Parody
-M9bq_alk-sw,SUSE. Yes Please.,Unknown,Parody
+SYRlTISvjww,Uptime Funk,Mark Ronson,Parody
+M9bq_alk-sw,SUSE. Yes Please.,SUSE,Parody
 tlkgbwmN9mQ,The Rains of Castamere,Ramin Djawadi,Soundtrack
 e9B3tRhxPfU,My sister's crown,Vesna,Pop
 oB8lqgO9e24,Warrior of the Mind,EPIC: The Musical,Soundtrack
@@ -316,7 +316,7 @@ NWdrO4BoCu8,Impossible,Shontelle,Pop
 eyu-Oyr537I,Impossible,James Arthur,Pop
 vu3xGr-lNVI,Pittsburgh,The Amity Affliction,Post-Hardcore
 v7dwJSB8TU0,Όλα αυτά που φοβάμαι,Άλκηστις Πρωτοψάλτη,Pop
-NqTPs-IWMzk,Влюбился в неё,Unknown,Pop
+NqTPs-IWMzk,Влюбился в неё,Deesmi,Hip-Hop
 B2btCe9X8W4,lost soul down x ворую алкоголь,Unknown,Alternative
 eYoINidnLRQ,Spanish Sahara,Foals,Indie Rock
 5dPwBWvmcbQ,Flower In A Hurricane,Justice,Electronic
