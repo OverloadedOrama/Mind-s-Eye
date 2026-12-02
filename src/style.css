@@ -172,53 +172,13 @@ code {
     border: 1px solid white;
 }
 
-#news {
-    position: absolute;
-    bottom: 16px;
-    right: 16px;
-    max-width: 300px;
-    text-decoration: none;
-    transition: background 0.2s;
-    backdrop-filter: blur(50px);
+.card {
+    border: 3px solid var(--secondary-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: border-color 150ms ease-out;
 }
 
-#news:hover {
-    background: rgba(255, 255, 255, 0.55);
-}
-
-@media screen and (max-height: 368px) {
-    #news {
-        display: none;
-    }
-}
-
-@media screen and (max-width: 768px) {
-    #container {
-        display: flex;
-        flex-direction: column;
-    }
-
-    #hero {
-        display: block;
-        padding-top: 10%;
-    }
-
-    #links {
-        flex-wrap: wrap;
-    }
-
-    #links a.button {
-        padding: 14px 18px;
-    }
-
-    #news {
-        right: 16px;
-        left: 16px;
-        bottom: 2.5rem;
-        max-width: 100%;
-    }
-
-    h1 {
-        line-height: 1.5;
-    }
+.card:hover {
+    border-color: var(--accent-color);
 }

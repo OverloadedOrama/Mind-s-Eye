@@ -13,8 +13,9 @@ const quotes = raw
   .filter(Boolean);
 ---
 
-Random quote:
+<div class="card">
 <blockquote id="quote">…</blockquote>
+</div>
 
 <script type="application/json" class="quotes-data" set:html={JSON.stringify(quotes)}></script>
 

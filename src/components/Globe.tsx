@@ -1273,7 +1273,7 @@ const GlobeComponent = ({ isStatic, enableHover, scale }: Props) => {
   });
 
   return (
-    <div class="flex flex-col text-white justify-center items-center w-full h-full">
+    <div class="flex flex-col text-white justify-center items-center w-full h-full card">
       <h1>
         Countries I've visited:
       </h1>
