@@ -83,7 +83,7 @@ export const SITE = {
         { name: "Game development" },
         { name: "Open source software" },
         { name: "Gaming" },
-        { name: "Dungeons and Dragons and TTRPGs in general" },
+        { name: "TTRPGs, mostly Dungeons and Dragons" },
         { name: "Politics (anarchism, solarpunk & anti-capitalism)" },
         { name: "Language learning (currently Russian & German)" },
         { name: "Theatre workshops" },
